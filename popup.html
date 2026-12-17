@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FocusGate</title>
+  <link rel="icon" type="image/png" href="icons/icon48.png" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <h1 class="title">FocusGate</h1>
+        <span class="status-inline">
+          <span id="status-dot" class="dot is-active" aria-hidden="true"></span>
+          <span id="status-badge" class="status-text">Aktif</span>
+        </span>
+      </div>
+      <div class="stat" title="Total URL yang telah dihapus">
+        <span id="removed-count" class="stat-num">0</span>
+        <span class="stat-unit">dihapus</span>
+      </div>
+    </header>
+
+    <section class="guard-bar" aria-label="Kontrol proteksi dan edit">
+      <div class="guard-main">
+        <p id="protection-desc" class="guard-text">
+          Proteksi aktif · Pengaturan terkunci
+        </p>
+        <div class="guard-actions">
+          <button id="unlock-edit-btn" type="button" class="btn btn-ghost btn-xs">
+            Edit (30d)
+          </button>
+          <button id="lock-edit-btn" type="button" class="btn btn-ghost btn-xs hidden">
+            Selesai
+          </button>
+          <button id="toggle-protection-btn" type="button" class="btn btn-secondary btn-xs">
+            Jeda
+          </button>
+        </div>
+      </div>
+
+      <div id="cooldown-panel" class="drawer hidden">
+        <div class="drawer-head">
+          <span id="cooldown-hint" class="drawer-title">
+            Yakin ingin menjeda proteksi?
+          </span>
+          <span id="cooldown-timer" class="drawer-timer">10d</span>
+        </div>
+        <div class="track" aria-hidden="true">
+          <div id="cooldown-bar" class="track-fill is-danger"></div>
+        </div>
+        <div class="drawer-foot">
+          <span class="drawer-sub">Tarik napas dulu sebelum mematikan proteksi.</span>
+          <button id="cancel-cooldown-btn" type="button" class="link-btn">
+            Batal
+          </button>
+        </div>
+      </div>
+
+      <div id="edit-cooldown-panel" class="drawer hidden">
+        <div class="drawer-head">
+          <span class="drawer-title">Membuka kunci pengaturan</span>
+          <span id="edit-cooldown-timer" class="drawer-timer">30d</span>
+        </div>
+        <div class="track" aria-hidden="true">
+          <div id="edit-cooldown-bar" class="track-fill is-amber"></div>
+        </div>
+        <div class="drawer-foot">
+          <span class="drawer-sub">Tunggu sebentar sebelum mengubah daftar domain.</span>
+          <button id="cancel-edit-cooldown-btn" type="button" class="link-btn">
+            Batal
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <nav class="tabs" role="tablist" aria-label="Navigasi utama">
+      <button
+        id="tab-domains-btn"
+        type="button"
+        class="tab-btn"
+        role="tab"
+        aria-selected="true"
+        aria-controls="panel-domains"
+      >
+        <span>Domain</span>
+        <span id="domain-count" class="tab-count">0</span>
+      </button>
+      <button
+        id="tab-options-btn"
+        type="button"
+        class="tab-btn"
+        role="tab"
+        aria-selected="false"
+        aria-controls="panel-options"
+      >
+        <span>Opsi &amp; Pengecualian</span>
+        <span id="exception-count" class="tab-count">0</span>
+      </button>
+    </nav>
+
+    <main id="panel-domains" class="panel" role="tabpanel" aria-labelledby="tab-domains-btn">
+      <div id="domain-add-wrap" class="add-wrap hidden">
+        <form id="domain-form" class="add-form" novalidate>
+          <input
+            id="domain-input"
+            type="text"
+            class="input"
+            placeholder="Tambah domain (mis. tiktok.com)"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <select id="domain-mode-select" class="select" aria-label="Mode domain baru">
+            <option value="block">Blokir</option>
+            <option value="cooldown">Cooldown</option>
+            <option value="history">History</option>
+          </select>
+          <button id="domain-add-btn" type="submit" class="btn btn-primary btn-sm">
+            Tambah
+          </button>
+        </form>
+        <div class="add-limit-row">
+          <label for="domain-limit-input" class="muted-label">
+            Batas harian opsional
+          </label>
+          <div class="limit-inline">
+            <input
+              id="domain-limit-input"
+              type="number"
+              class="input input-num"
+              min="0"
+              max="1440"
+              placeholder="0 = bebas"
+            />
+            <span class="unit-label">mnt/hari</span>
+          </div>
+        </div>
+        <p id="domain-error" class="error-text hidden" role="alert"></p>
+      </div>
+
+      <ul id="domain-list" class="domain-list"></ul>
+
+      <p id="domain-locked-hint" class="quiet-hint">
+        Klik <strong>Edit (30d)</strong> di atas untuk menambah domain atau mengatur batas harian.
+      </p>
+    </main>
+
+    <section
+      id="panel-options"
+      class="panel hidden"
+      role="tabpanel"
+      aria-labelledby="tab-options-btn"
+    >
+      <div class="group">
+        <div class="group-head">
+          <h2 class="group-title">Pembersihan Riwayat</h2>
+          <span id="last-cleaned" class="muted-meta hidden"></span>
+        </div>
+        <button id="clean-now-btn" type="button" class="btn btn-primary btn-full">
+          Bersihkan History Lama
+        </button>
+        <p id="clean-feedback" class="feedback-text hidden"></p>
+      </div>
+
+      <div class="group">
+        <h2 class="group-title">Preferensi</h2>
+        <div class="setting-row">
+          <label for="opt-cooldown-seconds">Cooldown dasar mode ketat</label>
+          <select id="opt-cooldown-seconds" class="select select-compact">
+            <option value="10">10 detik</option>
+            <option value="15">15 detik</option>
+            <option value="20">20 detik</option>
+            <option value="30">30 detik</option>
+            <option value="45">45 detik</option>
+            <option value="60">60 detik</option>
+          </select>
+        </div>
+        <label class="checkbox-row">
+          <input id="opt-startup" type="checkbox" />
+          <span>Bersihkan saat browser dibuka</span>
+        </label>
+        <label class="checkbox-row">
+          <input id="opt-periodic" type="checkbox" />
+          <span>Bersihkan berkala tiap 30 menit (untuk sync)</span>
+        </label>
+      </div>
+
+      <div class="group">
+        <h2 class="group-title">Pengecualian Subdomain</h2>
+        <p class="group-sub">
+          Subdomain di bawah tidak akan diblokir atau dihapus (mis. <code>music.youtube.com</code>).
+        </p>
+        <form id="exception-form" class="add-form" novalidate>
+          <input
+            id="exception-input"
+            type="text"
+            class="input"
+            placeholder="music.youtube.com"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button id="exception-add-btn" type="submit" class="btn btn-secondary btn-sm">
+            Tambah
+          </button>
+        </form>
+        <p id="exception-error" class="error-text hidden" role="alert"></p>
+        <ul id="exception-list" class="exception-list"></ul>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

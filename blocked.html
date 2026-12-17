@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Akses Dibatasi - FocusGate</title>
+  <link rel="icon" type="image/png" href="icons/icon48.png" />
+  <link rel="stylesheet" href="blocked.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="gate-card">
+      <div class="gate-top">
+        <span class="mode-indicator">
+          <span id="mode-dot" class="dot is-danger" aria-hidden="true"></span>
+          <span id="mode-badge" class="mode-label">Blokir Penuh</span>
+        </span>
+        <span class="brand-tag">FocusGate</span>
+      </div>
+
+      <div class="gate-head">
+        <h1 id="page-title" class="title">Situs Ini Diblokir</h1>
+        <p id="page-desc" class="desc"></p>
+      </div>
+
+      <div class="target-box">
+        <span id="domain-pill" class="target-domain"></span>
+        <p id="target-url" class="target-url"></p>
+      </div>
+
+      <div id="quota-meter" class="quota-meter hidden">
+        <div class="quota-head">
+          <span id="quota-text" class="quota-text"></span>
+        </div>
+        <div class="track" aria-hidden="true">
+          <div id="quota-fill" class="track-fill is-neutral"></div>
+        </div>
+      </div>
+
+      <p id="breakdown-note" class="breakdown-note hidden"></p>
+
+      <!-- Full Block / Daily Limit Actions -->
+      <div id="block-actions" class="actions hidden">
+        <button id="block-close-btn" type="button" class="btn btn-primary">
+          Tutup Tab
+        </button>
+        <button id="block-back-btn" type="button" class="btn btn-ghost">
+          Kembali
+        </button>
+      </div>
+
+      <!-- Cooldown Idle Actions -->
+      <div id="cooldown-idle-actions" class="actions hidden">
+        <button id="cooldown-close-btn" type="button" class="btn btn-primary">
+          Tutup Tab
+        </button>
+        <button id="start-cooldown-btn" type="button" class="btn btn-secondary">
+          Buka Sementara (Cooldown 20d)
+        </button>
+      </div>
+
+      <!-- Cooldown Counting Panel -->
+      <div id="cooldown-counting-panel" class="stage-panel hidden">
+        <div class="countdown-hero">
+          <span id="cooldown-big-number" class="countdown-num">20</span>
+          <span class="countdown-unit">detik</span>
+        </div>
+        <div class="track" aria-hidden="true">
+          <div id="cooldown-progress" class="track-fill is-amber"></div>
+        </div>
+        <div class="timer-row">
+          <span id="cooldown-remaining" class="timer-label">Tarik napas dulu sebelum membuka.</span>
+          <span id="paused-note" class="paused-note hidden">
+            Dijeda saat tab tidak aktif
+          </span>
+        </div>
+        <button id="cancel-counting-btn" type="button" class="btn btn-ghost btn-full">
+          Batal &amp; Tutup Tab
+        </button>
+      </div>
+
+      <!-- Choose Duration Panel -->
+      <div id="duration-panel" class="stage-panel hidden">
+        <h2 class="stage-title">Pilih durasi akses</h2>
+        <div id="preset-grid" class="preset-grid" role="group" aria-label="Pilihan durasi akses">
+          <button type="button" class="preset-btn is-selected" data-minutes="5">5 menit</button>
+          <button type="button" class="preset-btn" data-minutes="10">10 menit</button>
+          <button type="button" class="preset-btn" data-minutes="15">15 menit</button>
+          <button type="button" id="remainder-preset-btn" class="preset-btn hidden" data-minutes="1">
+            Sisa 1 menit
+          </button>
+        </div>
+
+        <p class="reminder-note">
+          Tab otomatis terkunci kembali saat waktu habis, dan riwayat kunjungan tetap dihapus.
+        </p>
+
+        <p id="duration-error" class="error-text hidden" role="alert"></p>
+
+        <div class="actions">
+          <button id="confirm-open-btn" type="button" class="btn btn-primary">
+            Buka selama 5 Menit
+          </button>
+          <button id="cancel-duration-btn" type="button" class="btn btn-ghost">
+            Batal &amp; Tutup Tab
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="blocked.js"></script>
+</body>
+</html>
