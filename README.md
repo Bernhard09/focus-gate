@@ -29,11 +29,24 @@ A Chromium Manifest V3 extension that blocks distracting websites, gates impulsi
     └── domains.test.mjs   # Node unit tests for lib/domains.js
 ```
 
-## Installation (Developer Mode)
+## Installation
 
-1. Open `chrome://extensions` (or your Chromium browser's extensions page).
-2. Enable **Developer mode**.
-3. Click **Load unpacked** and select this repository folder.
+### From GitHub Release (`.zip`)
+
+1. Download **`focusgate-v1.1.0.zip`** from the [GitHub Releases](https://github.com/Bernhard09/focus-gate/releases/latest) page (direct download: [focusgate-v1.1.0.zip](https://github.com/Bernhard09/focus-gate/releases/download/v1.1.0/focusgate-v1.1.0.zip)).
+2. Extract the `.zip` archive to a permanent folder on your computer.
+3. Open `chrome://extensions` (or your Chromium browser's extensions page).
+4. Enable **Developer mode**.
+5. Click **Load unpacked** and select the extracted folder.
+
+### From Source
+
+1. Clone this repository:
+   ```bash
+   git clone https://github.com/Bernhard09/focus-gate.git
+   ```
+2. Open `chrome://extensions` and enable **Developer mode**.
+3. Click **Load unpacked** and select the cloned repository folder.
 
 ## Verification
 
